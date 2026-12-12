@@ -172,7 +172,7 @@ async function runOperation(
 			const { returnAll, limit } = listArgs();
 			return openSesFullList.call(this, '/sequences', filters(), returnAll, limit, i);
 		}
-		const path = `/sequences/${segment(param('sequenceId'), 'Sequence')}/${operation === 'enroll' ? 'enroll' : 'stop'}`;
+		const path = `/sequences/${segment(param('sequenceId'), 'Automation')}/${operation === 'enroll' ? 'enroll' : 'stop'}`;
 		const body: IDataObject = {};
 		if (param<string>('identifyBy', 'email') === 'contactId') {
 			body.contact_id = param<string>('contactId').trim();
@@ -291,7 +291,7 @@ export class OpenSes implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Send email, manage contacts, sequences, suppressions and shared inboxes with OpenSES',
+			'Send email, manage contacts, automations, suppressions and shared inboxes with OpenSES',
 		defaults: { name: 'OpenSES' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -304,11 +304,11 @@ export class OpenSes implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				options: [
+					{ name: 'Automation', value: 'sequence' },
 					{ name: 'Contact', value: 'contact' },
 					{ name: 'Domain', value: 'domain' },
 					{ name: 'Email', value: 'email' },
 					{ name: 'Inbox', value: 'inbox' },
-					{ name: 'Sequence', value: 'sequence' },
 					{ name: 'Suppression', value: 'suppression' },
 					{ name: 'Template', value: 'template' },
 					{ name: 'Thread', value: 'thread' },

@@ -26,7 +26,7 @@ export const contactOperations: INodeProperties[] = [
 			{
 				name: 'Get',
 				value: 'get',
-				description: 'Get a contact with its topics and sequences',
+				description: 'Get a contact with its topics and automations',
 				action: 'Get a contact',
 			},
 			{

@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-openses",
-	"version": "1.0.0",
-	"description": "Send email, manage contacts, sequences, suppressions and shared inboxes, and react to email events with OpenSES (open-source email on your own Amazon SES).",
+	"version": "1.1.0",
+	"description": "Send email, manage contacts, automations, suppressions and shared inboxes, and react to email events with OpenSES (open-source email on your own Amazon SES).",
 	"license": "MIT",
 	"homepage": "https://openses.email",
 	"keywords": [

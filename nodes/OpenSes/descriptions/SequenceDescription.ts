@@ -14,20 +14,20 @@ export const sequenceOperations: INodeProperties[] = [
 			{
 				name: 'Enroll Contact',
 				value: 'enroll',
-				description: 'Start a sequence for a contact, creating the contact if needed',
-				action: 'Enroll a contact in a sequence',
+				description: 'Start an automation for a contact, creating the contact if needed',
+				action: 'Enroll a contact in an automation',
 			},
 			{
 				name: 'Get Many',
 				value: 'getAll',
-				description: 'List sequences with their enrollment counts',
-				action: 'Get many sequences',
+				description: 'List automations with their enrollment counts',
+				action: 'Get many automations',
 			},
 			{
 				name: 'Stop for Contact',
 				value: 'stop',
-				description: 'Stop a sequence for a contact so no further steps are sent',
-				action: 'Stop a sequence for a contact',
+				description: 'Stop an automation for a contact so no further steps are sent',
+				action: 'Stop an automation for a contact',
 			},
 		],
 		default: 'enroll',
@@ -36,7 +36,7 @@ export const sequenceOperations: INodeProperties[] = [
 
 export const sequenceFields: INodeProperties[] = [
 	{
-		displayName: 'Sequence Name or ID',
+		displayName: 'Automation Name or ID',
 		name: 'sequenceId',
 		type: 'options',
 		typeOptions: { loadOptionsMethod: 'getSequences' },
@@ -100,7 +100,7 @@ export const sequenceFields: INodeProperties[] = [
 				...nameValueCollection(
 					'Properties',
 					'properties',
-					'Custom properties stored on the contact, usable in sequence emails',
+					'Custom properties stored on the contact, usable in automation emails',
 				),
 			},
 		],
@@ -118,7 +118,7 @@ export const sequenceFields: INodeProperties[] = [
 				...domainOption,
 				description:
 					'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-				hint: 'Only sequences of this domain.',
+				hint: 'Only automations of this domain.',
 			},
 		],
 	},

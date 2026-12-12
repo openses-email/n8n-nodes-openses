@@ -1,6 +1,6 @@
 # n8n-nodes-openses
 
-n8n community nodes for [OpenSES](https://openses.email), the open-source email platform that runs on your own Amazon SES account. Send transactional email, manage contacts, sequences, suppressions and shared inboxes, and start workflows when mail arrives or a sent email bounces, is opened or clicked.
+n8n community nodes for [OpenSES](https://openses.email), the open-source email platform that runs on your own Amazon SES account. Send transactional email, manage contacts, automations, suppressions and shared inboxes, and start workflows when mail arrives or a sent email bounces, is opened or clicked.
 
 The package contains:
 
@@ -28,12 +28,12 @@ Each key has one access level. Pick the narrowest one that covers your workflow.
 | Access   | Allows                                                                                                                             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | **Read** | Every Get and Get Many operation                                                                                                   |
-| **Send** | Read, plus Send and Cancel email, Create or Update and Unsubscribe contact, Enroll and Stop sequence, Reply to and Update thread   |
+| **Send** | Read, plus Send and Cancel email, Create or Update and Unsubscribe contact, Enroll and Stop automation, Reply to and Update thread |
 | **Full** | Everything, including Delete contact, Add and Remove suppression, and the **OpenSES Trigger** (creating webhooks needs a Full key) |
 
 ### Domain-limited keys
 
-A key can be limited to one domain and its aliases. Such a key only sees and changes that domain's emails, contacts, templates, sequences and inboxes; anything else answers "not found". Suppressions and webhooks are account-wide, so the **Suppression** resource and the **OpenSES Trigger** need a key that is not domain-limited.
+A key can be limited to one domain and its aliases. Such a key only sees and changes that domain's emails, contacts, templates, automations and inboxes; anything else answers "not found". Suppressions and webhooks are account-wide, so the **Suppression** resource and the **OpenSES Trigger** need a key that is not domain-limited.
 
 When a key can use several domains, operations that write to one domain (for example Contact → Create or Update) need the **Domain** field. If you leave it empty the API answers `domain_required` and lists the choices.
 
@@ -48,13 +48,13 @@ Choose a **Resource**, then an **Operation**. List operations ("Get Many") have 
 |                 | Get Many         | Filter by domain, status, tag, search text and number of days                                                                                                                                                     |
 |                 | Cancel           | Cancel a scheduled email (the API answers 409 for an email that is not scheduled)                                                                                                                                 |
 | **Contact**     | Create or Update | Upsert by email address with name, company, custom properties and topics. The output is the contact plus `created: true/false`                                                                                    |
-|                 | Get              | One contact with topics and sequences                                                                                                                                                                             |
+|                 | Get              | One contact with topics and automations                                                                                                                                                                           |
 |                 | Get Many         | Filter by domain, search text, topic and subscription state                                                                                                                                                       |
 |                 | Unsubscribe      | Unsubscribe from all topics                                                                                                                                                                                       |
 |                 | Delete           | Permanently delete the contact                                                                                                                                                                                    |
 | **Topic**       | Get Many         | Subscription topics with subscriber counts                                                                                                                                                                        |
 | **Template**    | Get Many / Get   | Saved templates; Get adds the HTML and text                                                                                                                                                                       |
-| **Sequence**    | Get Many         | Sequences with status and enrollment counts                                                                                                                                                                       |
+| **Automation**  | Get Many         | Automations with status and enrollment counts                                                                                                                                                                     |
 |                 | Enroll Contact   | By email (creates the contact if needed, with optional name and properties) or by contact ID                                                                                                                      |
 |                 | Stop for Contact | By email or contact ID                                                                                                                                                                                            |
 | **Suppression** | Get Many         | Filter by reason (bounce, complaint, manual) and search text                                                                                                                                                      |
@@ -66,7 +66,7 @@ Choose a **Resource**, then an **Operation**. List operations ("Get Many") have 
 |                 | Update           | Mark read or unread, archive or unarchive, set a label (an empty label removes it)                                                                                                                                |
 | **Domain**      | Get Many         | Sending domains and aliases the key can use, with status and region                                                                                                                                               |
 
-Dropdowns for domains, templates, sequences, inboxes and topics are loaded from your account. Every dropdown also accepts an ID through an expression.
+Dropdowns for domains, templates, automations, inboxes and topics are loaded from your account. Every dropdown also accepts an ID through an expression.
 
 ### Sending tips
 
@@ -126,11 +126,11 @@ Attachment and raw message URLs expire after 10 minutes; download them in the sa
 
 Import any of these from [`examples/`](examples) with **Workflows → Import from File**, then select your OpenSES credential on each OpenSES node.
 
-| File                                                                                          | What it does                                                                                                                                         |
-| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`auto-acknowledge-inbound-mail.json`](examples/auto-acknowledge-inbound-mail.json)           | OpenSES Trigger on `email.received` → IF (skip no-reply senders) → Thread Reply with a short acknowledgement in the same conversation                |
-| [`add-contact-and-enroll-in-sequence.json`](examples/add-contact-and-enroll-in-sequence.json) | Webhook (signup form) → Contact Create or Update with a `plan` property → Sequence Enroll Contact by contact ID. Pick your sequence in the last node |
-| [`slack-alert-on-bounce.json`](examples/slack-alert-on-bounce.json)                           | OpenSES Trigger on `email.bounced` and `email.complained` → HTTP Request to a Slack incoming webhook. Replace the placeholder URL with your own      |
+| File                                                                                          | What it does                                                                                                                                             |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`auto-acknowledge-inbound-mail.json`](examples/auto-acknowledge-inbound-mail.json)           | OpenSES Trigger on `email.received` → IF (skip no-reply senders) → Thread Reply with a short acknowledgement in the same conversation                    |
+| [`add-contact-and-enroll-in-sequence.json`](examples/add-contact-and-enroll-in-sequence.json) | Webhook (signup form) → Contact Create or Update with a `plan` property → Automation Enroll Contact by contact ID. Pick your automation in the last node |
+| [`slack-alert-on-bounce.json`](examples/slack-alert-on-bounce.json)                           | OpenSES Trigger on `email.bounced` and `email.complained` → HTTP Request to a Slack incoming webhook. Replace the placeholder URL with your own          |
 
 ## Compatibility
 
