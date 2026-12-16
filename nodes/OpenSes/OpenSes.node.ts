@@ -46,7 +46,7 @@ async function runOperation(
 ): Promise<Result> {
 	const param = <T>(name: string, fallback?: T) => this.getNodeParameter(name, i, fallback) as T;
 	const request = (
-		method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+		method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
 		path: string,
 		options: RequestOptions = {},
 	) => openSesRequest.call(this, method, path, options, i);
@@ -223,6 +223,13 @@ async function runOperation(
 			const html = param<IDataObject>('additionalFields', {}).html;
 			if (html) body.html = html;
 			return (await request('POST', `${threadPath}/reply`, { body })) ?? {};
+		}
+		if (operation === 'saveDraft') {
+			const body: IDataObject = { text: param<string>('draftText') };
+			const extra = param<IDataObject>('draftFields', {});
+			if (extra.html) body.html = extra.html;
+			if (extra.replace) body.replace = true;
+			return (await request('PUT', `${threadPath}/draft`, { body })) ?? {};
 		}
 		if (operation === 'update') {
 			const fields = param<IDataObject>('updateFields', {});

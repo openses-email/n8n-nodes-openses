@@ -362,6 +362,19 @@ const cases = [
 		body: { text: 'Thanks!', html: '<p>Thanks!</p>' },
 	},
 	{
+		name: 'thread save draft',
+		params: {
+			resource: 'thread',
+			operation: 'saveDraft',
+			threadId: 'th_1',
+			draftText: 'Thanks!',
+			draftFields: { replace: true },
+		},
+		method: 'PUT',
+		path: '/threads/th_1/draft',
+		body: { text: 'Thanks!', replace: true },
+	},
+	{
 		name: 'thread update clears an empty label',
 		params: {
 			resource: 'thread',

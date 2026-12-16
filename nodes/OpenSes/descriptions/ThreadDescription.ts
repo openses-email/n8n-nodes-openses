@@ -30,6 +30,13 @@ export const threadOperations: INodeProperties[] = [
 				action: 'Reply to a thread',
 			},
 			{
+				name: 'Save Draft',
+				value: 'saveDraft',
+				description:
+					'Keep a reply in a conversation without sending it, for a person to review and send',
+				action: 'Save a draft reply in a thread',
+			},
+			{
 				name: 'Update',
 				value: 'update',
 				description: 'Mark a conversation read or unread, archive it, or set its label',
@@ -48,7 +55,7 @@ export const threadFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		description: 'ID of the conversation, for example thread_id from the Email Received trigger',
-		displayOptions: show(['get', 'reply', 'update']),
+		displayOptions: show(['get', 'reply', 'saveDraft', 'update']),
 	},
 
 	// ----- reply -----
@@ -61,6 +68,43 @@ export const threadFields: INodeProperties[] = [
 		default: '',
 		description: 'Plain-text reply. It is sent from the inbox address to the other participants.',
 		displayOptions: show(['reply']),
+	},
+
+	// ----- save draft -----
+	{
+		displayName: 'Text',
+		name: 'draftText',
+		type: 'string',
+		typeOptions: { rows: 4 },
+		required: true,
+		default: '',
+		description: 'Plain-text reply to keep as a draft. Nothing is sent.',
+		displayOptions: show(['saveDraft']),
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'draftFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: show(['saveDraft']),
+		options: [
+			{
+				displayName: 'HTML',
+				name: 'html',
+				type: 'string',
+				typeOptions: { rows: 4 },
+				default: '',
+				description: 'HTML version of the reply',
+			},
+			{
+				displayName: "Replace a Person's Draft",
+				name: 'replace',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to overwrite a draft someone is already writing in this conversation',
+			},
+		],
 	},
 	{
 		displayName: 'Additional Fields',
